@@ -1,0 +1,16 @@
+urban_class,variable,mean,sem,count
+Urban Centre,tmax_mean_c,31.756,0.109,81
+Urban Cluster,tmax_mean_c,31.005,0.138,109
+Rural,tmax_mean_c,30.926,0.107,190
+Urban Centre,hot_days_per_year,76.568,6.848,81
+Urban Cluster,hot_days_per_year,46.792,5.358,109
+Rural,hot_days_per_year,55.715,4.777,190
+Urban Centre,rx1day_mm,61.409,2.239,91
+Urban Cluster,rx1day_mm,65.023,1.492,139
+Rural,rx1day_mm,66.731,1.176,277
+Urban Centre,years_rx1day_above_100mm,2.215,0.509,91
+Urban Cluster,years_rx1day_above_100mm,2.783,0.36,139
+Rural,years_rx1day_above_100mm,2.993,0.281,277
+Urban Centre,drought_months,43.576,0.748,91
+Urban Cluster,drought_months,43.193,0.669,139
+Rural,drought_months,47.931,0.402,277

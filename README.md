@@ -1,0 +1,85 @@
+# Climate hazards along Indonesia's urban to rural gradient
+
+Do cities in Indonesia face different climate hazards from rural districts? This repository classifies 511 districts by how urban they are, then compares extreme heat, extreme rainfall and drought between the classes for 1987 to 2016.
+
+It is a cleaned and tested version of the code behind my undergraduate thesis in Meteorology at Institut Teknologi Bandung (2025).
+
+![Urbanisation class of 511 Indonesian districts](figures/urban_class_map.png)
+
+## Main results
+
+| Class | Districts | Mean daily Tmax (°C) | Hot days per year | Mean Rx1day (mm) | Months in drought, 1987 to 2016 |
+|---|---|---|---|---|---|
+| Urban Centre | 94 | 31.76 ± 0.11 | 76.6 ± 6.9 | 61.4 ± 2.2 | 43.6 ± 0.8 |
+| Urban Cluster | 140 | 31.00 ± 0.14 | 46.8 ± 5.4 | 65.0 ± 1.5 | 43.2 ± 0.7 |
+| Rural | 277 | 30.93 ± 0.11 | 55.7 ± 4.8 | 66.7 ± 1.2 | 47.9 ± 0.4 |
+
+Values are class means ± standard error. Heat uses only districts with a mean elevation up to 500 m, so that cool highland areas do not hide the urban signal. Sample sizes are in [`results/class_summary.csv`](results/class_summary.csv).
+
+- Urban Centres have the most hot days, about 21 more per year than rural districts.
+- Rural districts spend the most months in drought and have the highest mean Rx1day.
+- Correlations with population density and night-time light are weak (absolute Pearson r of 0.21 or less). Urbanisation alone explains little of the variation between districts.
+
+![Hazards by urbanisation class](figures/hazards_by_class.png)
+
+Boxes show the middle half of the districts, the white line is the median and the diamond is the mean. Points beyond the whiskers are not drawn.
+
+## Method
+
+**Urbanisation class.** Population density thresholds of 1,500 and 300 people per km² follow the Degree of Urbanisation. Each one is paired with the night-time light value at the same percentile (3.054 and 0.288 nW/cm²/sr). A straight line joins each pair, and districts above the line belong to the more urban class.
+
+**Hazard indices**
+
+| Hazard | Index | District value |
+|---|---|---|
+| Heat | Mean daily Tmax; days per year above 32.98 °C | Grid cell nearest to the district centroid |
+| Rainfall | Mean annual maximum daily rainfall (Rx1day); number of years with Rx1day above 100 mm | Mean of the grid cells inside the district |
+| Drought | Months in episodes with SPI-3 at or below -1.0 for two months or longer | Mean of the grid cells inside the district |
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+python scripts/run_analysis.py   # writes the tables in results/
+python scripts/make_figures.py   # writes the box plots
+pytest
+```
+
+To draw the map, add `--districts path/to/gaul_level2.shp`. To rebuild the hazard values from the gridded data, see `python scripts/build_district_table.py --help`.
+
+```
+hazards/    classification, hazard indices and district averages
+scripts/    analysis, figures and the rebuild from gridded data
+data/       one row per district
+results/    output tables
+tests/      unit tests and a check of the class counts
+```
+
+## Data
+
+The gridded files and boundaries are too large to include. `data/districts.csv` holds the values derived from them.
+
+| Data | Source | Terms |
+|---|---|---|
+| Daily maximum temperature | CHIRTS-daily, [Verdin et al. (2020)](https://doi.org/10.1038/s41597-020-00643-7) | Public domain |
+| Rainfall and SPI-3 | CHIRPS, [Funk et al. (2015)](https://doi.org/10.1038/sdata.2015.66) | Public domain |
+| Population density, 2015 | GPWv4 Revision 11, [CIESIN (2018)](https://doi.org/10.7927/H49C6VHW) | CC BY 4.0 |
+| Night-time light, 2016 | VIIRS annual composite V1, Earth Observation Group; Elvidge et al. (2017), *International Journal of Remote Sensing* 38(21), 5860-5879 | Many EOG products are CC BY 4.0; see the [provider page](https://eogdata.mines.edu/products/vnl) |
+| Elevation | SRTM | Public domain |
+| District boundaries | GAUL 2024, [FAO](https://doi.org/10.4060/cd4262en) | CC BY 4.0 |
+
+The five cities of Jakarta are merged into one district. Boundaries are shown for analysis only and express no opinion on the legal status of any territory.
+
+## Limitations
+
+- Heat is sampled at one point per district, while rainfall and drought are averaged over the district. The two are not fully comparable for large districts.
+- Four small districts (Kota Sibolga, Kepulauan Seribu, Kota Pasuruan and Kota Bukittinggi) contain no rainfall grid centre and have no rainfall or drought value.
+- Seventeen coastal and island districts have no temperature value. The thesis counted them as zero hot days. Here they are treated as missing, which raises the Urban Cluster mean from 44.7 to 46.8 and the Rural mean from 52.7 to 55.7. The Urban Centre mean stays at 76.6 and the order of the classes does not change.
+- Rainfall values were rebuilt from the gridded Rx1day data with this code. Temperature and drought values come from the original full-resolution thesis run. This code was tested for them on coarser grids only.
+- District standard errors ignore spatial correlation between neighbours, so differences between classes look more certain than they are.
+
+## Author and acknowledgements
+
+Shulhan Al Khalidy. The thesis was supervised by Dr. Muhammad Rais Abdillah and Muhammad Ridho Syahputra.
+
+The code is released under the [MIT Licence](LICENSE). The data keep the terms of their sources.

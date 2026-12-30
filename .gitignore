@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.nc
+*.tif
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.qix
+.venv/
+rebuilt*.csv
