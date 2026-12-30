@@ -1,4 +1,7 @@
-# Climate hazards along Indonesia's urban to rural gradient
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/banner-dark.png">
+  <img src="figures/banner-light.png" alt="Climate hazards along Indonesia's urban to rural gradient. BSc thesis, Institut Teknologi Bandung, 2025.">
+</picture>
 
 Do cities in Indonesia face different climate hazards from rural districts? This repository classifies 511 districts by how urban they are, then compares extreme heat, extreme rainfall and drought between the classes for 1987 to 2016.
 
@@ -19,6 +22,14 @@ Values are class means ± standard error. Heat uses only districts with a mean e
 - Urban Centres have the most hot days, about 21 more per year than rural districts.
 - Rural districts spend the most months in drought and have the highest mean Rx1day.
 - Correlations with population density and night-time light are weak (absolute Pearson r of 0.21 or less). Urbanisation alone explains little of the variation between districts.
+
+### Where each hazard is strongest
+
+![Maps of hot days, heaviest daily rainfall and months in drought in 511 districts](figures/hazard_maps.png)
+
+The three hazards have different geographies. Hot days peak in the eastern lowlands of Sumatra, the heaviest rain days fall mostly in the eastern part of the country, and drought is longest in northern Sulawesi and North Maluku. Java has the densest cluster of Urban Centres, yet its average district is below the national average for all three. This fits the weak link between urbanisation and hazard in the results above.
+
+### Comparison between classes
 
 ![Hazards by urbanisation class](figures/hazards_by_class.png)
 
@@ -45,7 +56,7 @@ python scripts/make_figures.py   # writes the box plots
 pytest
 ```
 
-To draw the map, add `--districts path/to/gaul_level2.shp`. To rebuild the hazard values from the gridded data, see `python scripts/build_district_table.py --help`.
+To draw the maps, add `--districts path/to/gaul_level2.shp`. To rebuild the hazard values from the gridded data, see `python scripts/build_district_table.py --help`.
 
 ```
 hazards/    classification, hazard indices and district averages
