@@ -3,7 +3,7 @@
   <img src="figures/banner-light.png" alt="Climate hazards along Indonesia's urban to rural gradient. BSc thesis, Institut Teknologi Bandung, 2025.">
 </picture>
 
-Do cities in Indonesia face different climate hazards from rural districts? This repository classifies 511 districts by how urban they are, then compares extreme heat, extreme rainfall and drought between the classes for 1987 to 2016.
+This repository classifies 511 Indonesian districts by their degree of urbanisation and compares extreme heat, extreme rainfall and drought between the classes for 1987 to 2016.
 
 It is a cleaned and tested version of the code behind my undergraduate thesis in Meteorology at Institut Teknologi Bandung (2025).
 
@@ -17,35 +17,37 @@ It is a cleaned and tested version of the code behind my undergraduate thesis in
 | Urban Cluster | 140 | 31.00 ± 0.14 | 46.8 ± 5.4 | 65.0 ± 1.5 | 43.2 ± 0.7 |
 | Rural | 277 | 30.93 ± 0.11 | 55.7 ± 4.8 | 66.7 ± 1.2 | 47.9 ± 0.4 |
 
-Values are class means ± standard error. Heat uses only districts with a mean elevation up to 500 m, so that cool highland areas do not hide the urban signal. Sample sizes are in [`results/class_summary.csv`](results/class_summary.csv).
+*Values are class means ± standard error. Tmax is the daily maximum temperature and Rx1day the annual maximum of daily rainfall. Heat uses only districts with a mean elevation up to 500 m, so that cool highland areas do not hide the urban signal. Sample sizes are in [`results/class_summary.csv`](results/class_summary.csv).*
 
-- Urban Centres have the most hot days, about 21 more per year than rural districts.
-- Rural districts spend the most months in drought and have the highest mean Rx1day.
-- Correlations with population density and night-time light are weak (absolute Pearson r up to 0.21, Spearman up to 0.30). Urbanisation alone explains little of the variation between districts.
+Urban Centres have the most hot days, about 21 more per year than rural districts. Rural districts spend the most months in drought and have the highest mean Rx1day. Correlations with population density and night-time light are weak, with absolute values up to 0.21 (Pearson) and 0.30 (Spearman), so urbanisation alone explains little of the variation between districts.
 
 ### Where each hazard is strongest
 
 ![Maps of hot days, heaviest daily rainfall and months in drought in 511 districts](figures/hazard_maps.png)
 
-The three hazards have different geographies. Hot days peak in the eastern lowlands of Sumatra, the heaviest rain days fall mostly in the eastern part of the country, and drought is longest in northern Sulawesi and North Maluku. Java has the densest cluster of Urban Centres, yet its average district is below the national average for all three. This fits the weak link between urbanisation and hazard in the results above.
+The three hazards have different geographies. Hot days peak in the eastern lowlands of Sumatra, the heaviest rain days fall mostly in the eastern part of the country, and drought is longest in northern Sulawesi and North Maluku. Java has the densest cluster of Urban Centres, yet its average district is below the national average for all three. This is consistent with the weak correlations above.
 
 ### Comparison between classes
 
 ![Hazards by urbanisation class](figures/hazards_by_class.png)
 
-Boxes show the middle half of the districts, the white line is the median and the diamond is the mean. Points beyond the whiskers are not drawn.
+*Boxes show the interquartile range of the districts, the white line is the median and the diamond is the mean. Points beyond the whiskers are not drawn.*
 
 ## Method
 
-**Urbanisation class.** Population density thresholds of 1,500 and 300 people per km² follow the Degree of Urbanisation. Each one is paired with the night-time light value at the same percentile (3.054 and 0.288 nW/cm²/sr). A straight line joins each pair, and districts above the line belong to the more urban class.
+### Urbanisation class
 
-**Hazard indices**
+Population density thresholds of 1,500 and 300 people per km² follow the Degree of Urbanisation. Each one is paired with the night-time light value at the same percentile (3.054 and 0.288 nW/cm²/sr). A straight line joins each pair, and districts above the line belong to the more urban class.
+
+### Hazard indices
 
 | Hazard | Index | District value |
 |---|---|---|
 | Heat | Mean daily Tmax; days per year above 32.98 °C | Grid cell nearest to the district centroid |
 | Rainfall | Mean annual maximum daily rainfall (Rx1day); number of years with Rx1day above 100 mm | Mean of the grid cells inside the district |
 | Drought | Months in episodes with SPI-3 at or below -1.0 for two months or longer | Mean of the grid cells inside the district |
+
+SPI-3 is the Standardised Precipitation Index over three months.
 
 ## Run it
 
