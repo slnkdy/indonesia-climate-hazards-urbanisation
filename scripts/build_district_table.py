@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 import geopandas as gpd
+import numpy as np
 import pandas as pd
 import xarray as xr
 
@@ -39,6 +40,9 @@ def main():
         {
             "province": districts["gaul1_name"],
             "district": districts["gaul2_name"],
+            # Kota Baru in South Kalimantan is a regency, in spite of its name.
+            "status": np.where(districts["gaul2_name"].str.startswith("Kota ")
+                               & (districts["gaul2_name"] != "Kota Baru"), "Kota", "Kabupaten"),
             "elevation_m": districts["Elev_Mean"],
             "population_density": districts["Pop_Mean"],
             "nighttime_light": districts["VNL_Mean"],
@@ -56,7 +60,7 @@ def main():
 
     if args.rx1day:
         rx = xr.open_dataset(args.rx1day)["rx1day"]
-        rx = rx.transpose("year", "latitude", "longitude")
+        rx = rx.sel(year=slice(1987, 2016)).transpose("year", "latitude", "longitude")
         mean, years = rx1day_summary(rx.values)
         table = table.join(
             grid_mean(

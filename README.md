@@ -13,7 +13,7 @@ It is a cleaned and tested version of the code behind my undergraduate thesis in
 
 | Class | Districts | Mean daily Tmax (°C) | Hot days per year | Mean Rx1day (mm) | Months in drought, 1987 to 2016 |
 |---|---|---|---|---|---|
-| Urban Centre | 94 | 31.76 ± 0.11 | 76.6 ± 6.9 | 61.4 ± 2.2 | 43.6 ± 0.8 |
+| Urban Centre | 94 | 31.76 ± 0.11 | 76.6 ± 6.8 | 61.4 ± 2.2 | 43.6 ± 0.7 |
 | Urban Cluster | 140 | 31.00 ± 0.14 | 46.8 ± 5.4 | 65.0 ± 1.5 | 43.2 ± 0.7 |
 | Rural | 277 | 30.93 ± 0.11 | 55.7 ± 4.8 | 66.7 ± 1.2 | 47.9 ± 0.4 |
 
@@ -21,7 +21,7 @@ Values are class means ± standard error. Heat uses only districts with a mean e
 
 - Urban Centres have the most hot days, about 21 more per year than rural districts.
 - Rural districts spend the most months in drought and have the highest mean Rx1day.
-- Correlations with population density and night-time light are weak (absolute Pearson r of 0.21 or less). Urbanisation alone explains little of the variation between districts.
+- Correlations with population density and night-time light are weak (absolute Pearson r up to 0.21, Spearman up to 0.30). Urbanisation alone explains little of the variation between districts.
 
 ### Where each hazard is strongest
 
