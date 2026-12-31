@@ -51,3 +51,10 @@ def test_drought_episodes():
 def test_missing_month_ends_episode():
     spi = np.array([-1.2, np.nan, -1.2, -1.2])[:, None]
     assert drought_episodes(spi)[0][0] == 2
+
+
+def test_station_table():
+    stations = pd.read_csv(ROOT / "data" / "station_check.csv")
+    assert (stations["years"] >= 10).all()
+    assert (stations["gauge_years_above_100mm"] <= stations["years"]).all()
+    assert stations["lat"].between(-11, 6).all() and stations["lon"].between(95, 141).all()

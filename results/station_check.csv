@@ -1,0 +1,3 @@
+quantity,gauge_mean_mm,chirps_mean_mm,median_ratio,pearson_r,spearman_rho
+rx1day,132.39,75.68,0.56,0.66,0.63
+annual,2338.27,2370.69,1.05,0.92,0.94

@@ -41,6 +41,16 @@ In Java, Sidoarjo (135) and Jakarta (129) have the most hot days per year. The h
 
 *Boxes show the interquartile range of the districts, the white line is the median and the diamond is the mean. Points beyond the whiskers are not drawn.*
 
+## Check against rain gauges
+
+![CHIRPS compared with rain gauges at 46 weather stations](figures/station_check.png)
+
+*Means over the years 1987 to 2014 that have at least 330 days of data, for stations with at least ten such years. Dashed line: equal values.*
+
+The thesis used satellite rainfall only. In 2026 I compared it with rain gauges at 46 weather stations. Annual totals agree well (correlation 0.92, median ratio 1.05), but the wettest days do not. Mean Rx1day in CHIRPS is typically 56% of the gauge value, with a correlation of 0.66 between stations. The gauges recorded more than 100 mm in a day in 64% of the station years, and CHIRPS did so in 17%.
+
+Part of the difference is expected, because a CHIRPS cell is an average over about 30 km² and a gauge measures one point. The Rx1day values in this project can therefore be used to compare districts, with some caution, but they should not be read as the rainfall that a gauge or a drainage system would receive. The count of years above 100 mm is far too low for the same reason. The ratio also differs by place: it is below 50% at most stations on the north coast of Java and above 80% at three in Maluku, so part of the contrast between west and east on the map comes from the data set.
+
 ## Method
 
 ### Urbanisation class
@@ -63,6 +73,7 @@ SPI-3 is the Standardised Precipitation Index over three months.
 pip install -r requirements.txt
 python scripts/run_analysis.py   # writes the tables in results/
 python scripts/make_figures.py   # writes the box plots
+python scripts/check_stations.py # compares CHIRPS with rain gauges
 pytest
 ```
 
@@ -71,9 +82,10 @@ To draw the maps, add `--districts path/to/gaul_level2.shp`. To rebuild the haza
 ```
 hazards/    classification, hazard indices and district averages
 scripts/    analysis, figures and the rebuild from gridded data
-data/       one row per district
+data/       one row per district, and one per rain gauge
 results/    output tables
 tests/      unit tests and a check of the class counts
+gee/        CHIRPS values at the stations, for Google Earth Engine
 ```
 
 ## Data
@@ -84,6 +96,8 @@ The gridded files and boundaries are too large to include. `data/districts.csv` 
 |---|---|---|
 | Daily maximum temperature | CHIRTS-daily, [Verdin et al. (2020)](https://doi.org/10.1038/s41597-020-00643-7) | Public domain |
 | Rainfall and SPI-3 | CHIRPS, [Funk et al. (2015)](https://doi.org/10.1038/sdata.2015.66) | Public domain |
+| Rain gauges | [Southeast Asian Climate Assessment & Dataset](https://doi.org/10.1175/BAMS-D-13-00249.1) (SACA&D), Van den Besselaar et al. (2015); stations of BMKG. Only means per station are included | Free for research and education with citation |
+| Station coordinates | [Integrated Surface Database](https://registry.opendata.aws/noaa-isd/), NOAA | Public domain |
 | Population density, 2015 | GPWv4 Revision 11, [CIESIN (2018)](https://doi.org/10.7927/H49C6VHW) | CC BY 4.0 |
 | Night-time light, 2016 | VIIRS annual composite V1, Earth Observation Group; Elvidge et al. (2017), *International Journal of Remote Sensing* 38(21), 5860-5879 | Many EOG products are CC BY 4.0; see the [provider page](https://eogdata.mines.edu/products/vnl) |
 | Elevation | SRTM | Public domain |
@@ -98,6 +112,7 @@ The five cities of Jakarta are merged into one district. Boundaries are shown fo
 - Four small districts (Kota Sibolga, Kepulauan Seribu, Kota Pasuruan and Kota Bukittinggi) contain no rainfall grid centre and have no rainfall or drought value.
 - Seventeen coastal and island districts have no temperature value. The thesis counted them as zero hot days. Here they are treated as missing, which raises the Urban Cluster mean from 44.7 to 46.8 and the Rural mean from 52.7 to 55.7. The Urban Centre mean stays at 76.6 and the order of the classes does not change.
 - Rainfall values were rebuilt from the gridded Rx1day data with this code. Temperature and drought values come from the original full-resolution thesis run. This code was tested for them on coarser grids only.
+- CHIRPS already uses some rain gauges, so the check is not fully independent. Many station records have gaps, and two pairs of neighbouring stations share a few years of data.
 - District standard errors ignore spatial correlation between neighbours, so differences between classes look more certain than they are.
 
 ## Author and acknowledgements
