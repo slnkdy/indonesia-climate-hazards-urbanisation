@@ -3,6 +3,7 @@ pandas
 scipy
 xarray
 netCDF4
-geopandas
+geopandas>=1.1
+cartopy
 matplotlib
 pytest

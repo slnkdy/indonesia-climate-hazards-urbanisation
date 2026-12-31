@@ -27,6 +27,14 @@ Urban Centres have the most hot days, about 21 more per year than rural district
 
 The three hazards have different geographies. Hot days peak in the eastern lowlands of Sumatra, the heaviest rain days fall mostly in the eastern part of the country, and drought is longest in northern Sulawesi and North Maluku. Java has the densest cluster of Urban Centres, yet its average district is below the national average for all three. This is consistent with the weak correlations above.
 
+At the national scale the districts of Java are hard to see, so the same three hazards are shown again for Java and Bali.
+
+![The same three hazards in the districts of Java and Bali](figures/hazard_maps_java.png)
+
+*Both figures use one colour scale, set by all 511 districts. Black lines are provinces.*
+
+In Java, Sidoarjo (135) and Jakarta (129) have the most hot days per year. The highest mean Rx1day is in West Java, led by Bogor city (105 mm). Months in drought fall from west to east, with a district average of 50 in Banten and 36 in East Java.
+
 ### Comparison between classes
 
 ![Hazards by urbanisation class](figures/hazards_by_class.png)
@@ -80,6 +88,7 @@ The gridded files and boundaries are too large to include. `data/districts.csv` 
 | Night-time light, 2016 | VIIRS annual composite V1, Earth Observation Group; Elvidge et al. (2017), *International Journal of Remote Sensing* 38(21), 5860-5879 | Many EOG products are CC BY 4.0; see the [provider page](https://eogdata.mines.edu/products/vnl) |
 | Elevation | SRTM | Public domain |
 | District boundaries | GAUL 2024, [FAO](https://doi.org/10.4060/cd4262en) | CC BY 4.0 |
+| Neighbouring countries on the maps | [Natural Earth](https://www.naturalearthdata.com/), 1:10 million | Public domain |
 
 The five cities of Jakarta are merged into one district. Boundaries are shown for analysis only and express no opinion on the legal status of any territory.
 
