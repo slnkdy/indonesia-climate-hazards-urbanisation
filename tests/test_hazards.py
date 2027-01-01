@@ -8,6 +8,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from hazards.classification import classify, matched_light_threshold
+from hazards.districts import island_group
 from hazards.indices import drought_episodes, hot_days_per_year, rx1day_summary
 
 
@@ -58,3 +59,9 @@ def test_station_table():
     assert (stations["years"] >= 10).all()
     assert (stations["gauge_years_above_100mm"] <= stations["years"]).all()
     assert stations["lat"].between(-11, 6).all() and stations["lon"].between(95, 141).all()
+
+
+def test_java_has_no_rural_district(table):
+    java = table[table.province.map(island_group) == "Java"]
+    assert len(java) == 116
+    assert "Rural" not in set(classify(table.population_density, table.nighttime_light)[java.index])

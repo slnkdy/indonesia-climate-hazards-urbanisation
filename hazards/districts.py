@@ -41,3 +41,21 @@ def group_summary(table, value, by="urban_class"):
     out = table.groupby(by)[value].agg(["mean", "sem", "count"])
     out.insert(0, "variable", value)
     return pd.DataFrame(out)
+
+
+ISLAND_GROUPS = {
+    "Sumatra": ["Aceh", "Sumatera", "Riau", "Jambi", "Bengkulu", "Lampung", "Bangka"],
+    "Java": ["Jawa", "Jakarta", "Banten", "Yogyakarta"],
+    "Bali and Nusa Tenggara": ["Bali", "Nusa Tenggara"],
+    "Kalimantan": ["Kalimantan"],
+    "Sulawesi": ["Sulawesi", "Gorontalo"],
+    "Maluku and Papua": ["Maluku", "Papua"],
+}
+
+
+def island_group(province):
+    """Island group of a province name."""
+    for island, words in ISLAND_GROUPS.items():
+        if any(word in province for word in words):
+            return island
+    raise ValueError(f"No island group for {province!r}")

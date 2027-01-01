@@ -1,0 +1,16 @@
+variable,adjusted_for,n,difference,ci_low,ci_high
+tmax_mean_c,none,380,0.83,0.41,1.25
+tmax_mean_c,island,380,0.63,0.3,0.96
+tmax_mean_c,island and elevation,380,0.05,-0.26,0.36
+hot_days_per_year,none,380,20.85,0.99,40.71
+hot_days_per_year,island,380,17.07,2.44,31.69
+hot_days_per_year,island and elevation,380,-3.76,-19.04,11.51
+rx1day_mm,none,507,-5.32,-11.35,0.71
+rx1day_mm,island,507,2.79,-3.82,9.4
+rx1day_mm,island and elevation,507,1.04,-5.16,7.24
+years_rx1day_above_100mm,none,507,-0.78,-2.02,0.46
+years_rx1day_above_100mm,island,507,1.37,-0.08,2.81
+years_rx1day_above_100mm,island and elevation,507,1.07,-0.22,2.36
+drought_months,none,507,-4.36,-8.2,-0.51
+drought_months,island,507,-0.44,-2.34,1.46
+drought_months,island and elevation,507,-0.66,-2.49,1.17

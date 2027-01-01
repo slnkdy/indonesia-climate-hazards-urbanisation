@@ -1,6 +1,7 @@
 numpy
 pandas
 scipy
+statsmodels
 xarray
 netCDF4
 geopandas>=1.1

@@ -41,6 +41,21 @@ In Java, Sidoarjo (135) and Jakarta (129) have the most hot days per year. The h
 
 *Boxes show the interquartile range of the districts, the white line is the median and the diamond is the mean. Points beyond the whiskers are not drawn.*
 
+### Effect of location
+
+Urban Centres are mostly lowland districts, and 54 of the 94 are in Java, where no district is classed as rural. The difference between classes may therefore reflect where the districts are. The table gives the Urban Centre mean minus the Rural mean before and after a linear regression accounts for location.
+
+| Hazard | Not adjusted | Adjusted for island group and elevation |
+|---|---|---|
+| Mean daily Tmax (°C) | 0.83 (0.41 to 1.25) | 0.05 (-0.26 to 0.36) |
+| Hot days per year | 20.9 (1.0 to 40.7) | -3.8 (-19.0 to 11.5) |
+| Mean Rx1day (mm) | -5.3 (-11.4 to 0.7) | 1.0 (-5.2 to 7.2) |
+| Months in drought | -4.4 (-8.2 to -0.5) | -0.7 (-2.5 to 1.2) |
+
+*Brackets show 95% confidence intervals with standard errors clustered by province. All models are in [`results/location_check.csv`](results/location_check.csv).*
+
+Once location is included, no clear difference remains for any of the four hazards. The class means above describe where hazards occur and do not show an effect of urbanisation. The intervals are wide, so a moderate effect cannot be ruled out.
+
 ## Check against rain gauges
 
 ![CHIRPS compared with rain gauges at 46 weather stations](figures/station_check.png)
@@ -55,7 +70,7 @@ Part of the difference is expected, because a CHIRPS cell is an average over abo
 
 ### Urbanisation class
 
-Population density thresholds of 1,500 and 300 people per km² follow the Degree of Urbanisation. Each one is paired with the night-time light value at the same percentile (3.054 and 0.288 nW/cm²/sr). A straight line joins each pair, and districts above the line belong to the more urban class.
+Population density thresholds of 1,500 and 300 people per km² are taken from the Degree of Urbanisation. The official method applies them to connected 1 km² cells with a minimum population, while this project applies them to district means, so the classes are an approximation of the official ones. Each one is paired with the night-time light value at the same percentile (3.054 and 0.288 nW/cm²/sr). A straight line joins each pair, and districts above the line belong to the more urban class.
 
 ### Hazard indices
 
@@ -65,7 +80,7 @@ Population density thresholds of 1,500 and 300 people per km² follow the Degree
 | Rainfall | Mean annual maximum daily rainfall (Rx1day); number of years with Rx1day above 100 mm | Mean of the grid cells inside the district |
 | Drought | Months in episodes with SPI-3 at or below -1.0 for two months or longer | Mean of the grid cells inside the district |
 
-SPI-3 is the Standardised Precipitation Index over three months.
+SPI-3 is the Standardised Precipitation Index over three months. The heat threshold of 32.98 °C is the 90th percentile of daily Tmax in districts up to 500 m, taken from CHIRTS averaged to a 1° grid. At the full 0.05° resolution the 90th percentile over all land cells is 33.22 °C.
 
 ## Run it
 
@@ -73,6 +88,7 @@ SPI-3 is the Standardised Precipitation Index over three months.
 pip install -r requirements.txt
 python scripts/run_analysis.py   # writes the tables in results/
 python scripts/make_figures.py   # writes the box plots
+python scripts/check_location.py # adjusts for island group and elevation
 python scripts/check_stations.py # compares CHIRPS with rain gauges
 pytest
 ```
